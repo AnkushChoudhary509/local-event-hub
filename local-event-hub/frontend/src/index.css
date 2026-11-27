@@ -1,0 +1,120 @@
+/* ------------------------------------------------------------------
+   Design tokens — taken from the reference design (dark navy → purple
+   page, near-black navbar, navy cards, coral action, crimson "book",
+   teal accent, gold tags). Change them here and every page follows.
+------------------------------------------------------------------- */
+:root {
+  --bg-top: #090918;
+  --bg-mid: #150f45;
+  --bg-bottom: #6a2bb5;
+  --nav-bg: #050509;
+  --surface: #0b0e33;
+  --surface-2: #11154a;
+  --surface-3: #181d5c;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.5);
+
+  --text: #ffffff;
+  --muted: #b9b6d8;
+  --faint: #8582ad;
+
+  --accent: #f0484f; /* primary action ("Get ticket") */
+  --accent-hover: #ff5e65;
+  --book: #e3195b; /* secondary action ("Book now") */
+  --book-hover: #f5336f;
+  --teal: #2fd4a6; /* active pill, progress, success */
+  --gold: #d9b64a; /* tags, active nav underline */
+  --blue: #4f5df2; /* carousel active, gradient end */
+  --danger: #ff7a85;
+
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow: 0 10px 30px rgba(3, 2, 20, 0.45);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --font: 'Rubik', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --max: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg-top);
+}
+
+/* One fixed backdrop for every page, so the background never changes between routes */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 40% at 15% 55%, rgba(120, 60, 200, 0.35), transparent 70%),
+    radial-gradient(50% 35% at 85% 70%, rgba(214, 60, 160, 0.28), transparent 70%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 42%, #3a1a86 72%, var(--bg-bottom) 100%);
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.4em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 0.8em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
