@@ -125,7 +125,15 @@ function describeUri(uri) {
 }
 
 async function main() {
+  // Open the port right away so hosts like Render see the service as alive while the database connects.
+  server.listen(PORT, () => {
+    console.log(`Local Event Hub API listening on port ${PORT}`);
+  });
   const atlas = atlasUri();
+  if (!atlas && process.env.NODE_ENV === 'production') {
+    // On a hosting service there is no local MongoDB: fail fast instead of trying to download one.
+    throw new Error('MONGODB_URI is missing or still contains a placeholder. Set it to your Atlas connection string in the host environment settings.');
+  }
   let mode = describeUri(atlas || '');
   let uri = atlas;
   if (!uri) {
@@ -136,15 +144,13 @@ async function main() {
       mode = 'local database (backend/.local-db)';
     }
   }
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
   console.log(`Connected to ${mode}`);
   await seedAdmin();
   await bootstrap();
   startWorkers();
   startBookingWorker();
-  server.listen(PORT, () => {
-    console.log(`Local Event Hub API running on http://localhost:${PORT}`);
-  });
+  console.log(`Local Event Hub API ready on http://localhost:${PORT}`);
 }
 
 main().catch((err) => {
